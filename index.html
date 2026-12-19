@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SizeRun · Garment quantity planner</title>
+<link rel="stylesheet" href="style.css"><script defer src="planner.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="inner">
+<div class="brand"><svg width="33" height="30" viewBox="0 0 36 32" aria-hidden="true"><path d="M12 3Q18 12 24 3L34 9L30 16L26 14V29H10V14L6 16L2 9Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>SizeRun</div>
+<a href="https://github.com/Santosh0607/size-run-planner">Contribute ↗</a></div></header>
+<main><div class="bar"><div><small>WORKROOM &nbsp; / &nbsp; ORDERS</small><h1>Size breakdown</h1></div>
+<div class="actions"><button id="new">New sheet</button><button id="load">Open JSON</button><input type="file" accept=".json,application/json" id="file" hidden>
+<button id="save">Save JSON</button><button class="primary" id="print">Print sheet</button></div></div>
+<p id="feedback" role="status">Example order. Edit any quantity or start a new sheet. Save a file to keep changes.</p>
+<section class="summary" aria-label="Order details">
+<label>Order name<input id="name" maxlength="70" autocomplete="off"></label>
+<label>Target pieces<input id="target" type="number" min="0" max="2000000"></label>
+<div class="stat">Planned pieces<output id="total"></output></div><div class="stat">Balance<output id="balance" aria-live="polite"></output></div>
+</section>
+<p role="alert" id="error"></p>
+<section class="sheet">
+<div class="bar"><h2>Color × size</h2><button id="add">＋ Add color</button></div>
+<div class="scroll" tabindex="0" aria-label="Editable size quantities"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody><tfoot><tr id="totals"></tr></tfoot></table></div>
+<p>Blank size cells count as zero. Enter up to 9,999 pieces per cell.</p>
+</section>
+<section class="distribution"><h2>Size mix</h2><div id="strip" aria-hidden="true"></div><div id="legend"></div></section>
+<footer>Files stay on this device. Opening a file replaces the current sheet after validation. Reloading starts a fresh example.</footer>
+</main>
+<div id="paper"></div>
+</body></html>
