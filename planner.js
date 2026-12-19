@@ -37,6 +37,9 @@ function summarize(sheet) {
   const total = totals.reduce((a,b)=>a+b,0)
   return {totals, columns, total, difference:total-sheet.target}
 }
+function share(count, total) {
+  return total > 0 ? (count / total * 100).toFixed(1) + '%' : '0.0%'
+}
 function parseSheet(text) {
   if (typeof text !== 'string' || text.length > 65536) throw new Error('Open a SizeRun JSON file under 64 KB.')
   const data = JSON.parse(text)
@@ -44,4 +47,4 @@ function parseSheet(text) {
   return {version:1, name:data.name, target:data.target,
     rows:data.rows.map(row=>({color:row.color, counts:row.counts.slice()}))}
 }
-if (typeof module !== 'undefined') module.exports = {summarize,parseSheet,sizes,maxRows}
+if (typeof module !== 'undefined') module.exports = {summarize,parseSheet,share,sizes,maxRows}

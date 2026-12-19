@@ -96,7 +96,7 @@ function update() {
     const label = document.createElement('span')
     const key = document.createElement('i')
     key.style.background = colors[j]
-    label.append(key, sizes[j]+' · '+count)
+    label.append(key, sizes[j]+' · '+count+' · '+share(count,total))
     $('legend').append(label)
   })
   cell($('totals'),total)
