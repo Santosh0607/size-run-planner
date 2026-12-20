@@ -1,7 +1,7 @@
 'use strict'
 const test = require('node:test')
 const assert = require('node:assert/strict')
-const {summarize,parseSheet,sizes,maxRows} = require('./planner')
+const {summarize,parseSheet,share,sizes,maxRows} = require('./planner')
 const example = () => ({version:1, name:'Practice shirts', target:15, rows:[
   {color:'निलो',counts:[1,2,3,4,0,1,0]},
   {color:'Red',counts:[0,0,0,2,1,0,1]}
@@ -12,6 +12,17 @@ test('Reconcile row totals with size totals', () => {
 test('Shortfalls and overruns have different signs', () => {
   assert.equal(summarize({...example(),target:17}).difference,-2)
   assert.equal(summarize({...example(),target:8}).difference,7)
+})
+test('Size shares use the planned total and stay finite when it is zero', () => {
+  assert.equal(share(45,144),'31.3%')
+  const blank = summarize({version:1,name:'Blank',target:0,rows:[{color:'Navy',counts:sizes.map(()=>0)}]})
+  assert.equal(share(blank.columns[0],blank.total),'0.0%')
+  const single = summarize({...example(),rows:[{color:'Navy',counts:[0,0,15,0,0,0,0]}]})
+  assert.equal(share(single.columns[2],single.total),'100.0%')
+  const short = summarize({...example(),target:17})
+  const over = summarize({...example(),target:8})
+  assert.equal(share(short.columns[3],short.total),'40.0%')
+  assert.equal(share(over.columns[3],over.total),'40.0%')
 })
 test('Reject malformed, oversized and incompatible files', () => {
   for (const raw of ['{','null','[]',' '.repeat(65537),JSON.stringify({...example(),version:2})]) {
