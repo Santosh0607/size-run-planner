@@ -38,7 +38,9 @@ function summarize(sheet) {
   return {totals, columns, total, difference:total-sheet.target}
 }
 function share(count, total) {
-  return total > 0 ? (count / total * 100).toFixed(1) + '%' : '0.0%'
+  // Round in tenths of a percent so exact ties such as 23 of 80 round up.
+  const tenths = total > 0 ? Math.round(count * 1000 / total) : 0
+  return (tenths / 10).toFixed(1) + '%'
 }
 function parseSheet(text) {
   if (typeof text !== 'string' || text.length > 65536) throw new Error('Open a SizeRun JSON file under 64 KB.')

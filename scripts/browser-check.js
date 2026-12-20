@@ -43,6 +43,12 @@ addEventListener('load', () => {
     window.confirm = () => true
     click('new')
     check(find('total').textContent === '0', 'Blank order')
+    check(find('legend').children[0].textContent.endsWith('0.0%'), 'Empty size share')
+    const amounts = find('rows').rows[0].querySelectorAll('input[type=number]')
+    change(amounts[0],'23')
+    change(amounts[1],'57')
+    check(find('total').textContent === '80' &&
+      find('legend').children[0].textContent === 'XS · 23 · 28.8%', 'Rounded size share')
     fits()
     document.body.dataset.check = 'passed'
   } catch (error) {

@@ -13,6 +13,11 @@ test('Shortfalls and overruns have different signs', () => {
   assert.equal(summarize({...example(),target:17}).difference,-2)
   assert.equal(summarize({...example(),target:8}).difference,7)
 })
+test('Size shares round halfway values up to the nearest tenth', () => {
+  assert.equal(share(23,80),'28.8%')
+  assert.equal(share(41,80),'51.3%')
+  assert.equal(share(1,3),'33.3%')
+})
 test('Size shares use the planned total and stay finite when it is zero', () => {
   assert.equal(share(45,144),'31.3%')
   const blank = summarize({version:1,name:'Blank',target:0,rows:[{color:'Navy',counts:sizes.map(()=>0)}]})
