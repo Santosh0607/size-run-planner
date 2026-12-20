@@ -10,7 +10,7 @@ Extract the archive and open `index.html` in a modern browser. No package instal
 
 ## Plan an order
 
-1. The example has 144 hoodies against a 150-piece target. Change Forest XS from 2 to 8 to see the balance reach **On target**.
+1. The example has 144 hoodies against a 150-piece target. The 45 medium hoodies account for **31.3%** of the planned pieces. Change Forest XS from 2 to 8. The balance reaches **On target**, and the same 45 medium hoodies now account for **30.0%** of 150.
 2. Start a new sheet, set the target, and enter one row per color. Blank quantity cells count as zero.
 3. Use **Save JSON** for an editable file. **Open JSON** validates it before replacing the current order. **Print sheet** produces a table without the editing controls.
 
@@ -35,7 +35,7 @@ Use 1–16 colors and 0–9,999 whole pieces per cell. The target can be up to 2
 
 We welcome improvements from people who plan orders, print production sheets or manage sizes on a phone. Use a made-up order and explain which totals or steps you expect.
 
-[Find a good first issue](https://github.com/Santosh0607/size-run-planner/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [report a reproducible problem](https://github.com/Santosh0607/size-run-planner/issues/new). Check the existing discussion and open pull requests before starting.
+[Browse open issues](https://github.com/Santosh0607/size-run-planner/issues?q=is%3Aissue+is%3Aopen) and [check open pull requests](https://github.com/Santosh0607/size-run-planner/pulls) before starting. If you found a new problem, [report it with steps to reproduce](https://github.com/Santosh0607/size-run-planner/issues/new).
 
 ## Development
 
