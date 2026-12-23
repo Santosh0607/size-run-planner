@@ -8,7 +8,7 @@ const root = path.join(__dirname, '..')
 const temp = fs.mkdtempSync(path.join(os.tmpdir(),'ui-check-'))
 const injected = `
 <script>
-addEventListener('load', () => {
+addEventListener('load', async () => {
   function check(value, label) { if (!value) throw new Error(label) }
   const find = id => document.getElementById(id)
   const click = id => find(id).click()
@@ -50,6 +50,26 @@ addEventListener('load', () => {
     check(find('total').textContent === '80' &&
       find('legend').children[0].textContent === 'XS · 23 · 28.8%', 'Rounded size share')
     fits()
+    // Complete simulated local reads in a controlled order, without using disk timing.
+    const deferred = () => { let finish, fail; const promise = new Promise((ok,no)=>{finish=ok;fail=no}); return {promise,finish,fail} }
+    const input = (text) => find('file').onchange({target:{files:[{size:256,text}],value:'picked'}})
+    const raw = name => JSON.stringify({version:1,name,target:0,rows:[{color:'Blue',counts:[0,0,0,0,0,0,0]}]})
+    const first = deferred(), older = input(()=>first.promise)
+    await input(()=>Promise.resolve(raw('Second order')))
+    first.finish(raw('First order'))
+    await older
+    check(find('name').value === 'Second order', 'A slow older file replaced the newer order')
+    const second = deferred(), pending = input(()=>second.promise)
+    click('new')
+    second.finish(raw('Old order'))
+    await pending
+    check(find('name').value === 'New order', 'A pending file undid New sheet')
+    const third = deferred(), staleError = input(()=>third.promise)
+    await input(()=>Promise.resolve(raw('Final order')))
+    const status = find('feedback').textContent
+    third.fail(new Error('Old read failed'))
+    await staleError
+    check(find('feedback').textContent === status, 'An obsolete read failure changed feedback')
     document.body.dataset.check = 'passed'
   } catch (error) {
     document.body.dataset.error = error.message

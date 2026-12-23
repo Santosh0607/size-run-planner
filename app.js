@@ -8,6 +8,7 @@ const example = {version:1, name:'Club hoodies · winter run',target:150,rows:[
   {color:'Sand',counts:[1,5,11,8,6,2,1]}
 ]}
 let dirty = false, sheet, summary
+let importEpoch = 0
 function cell(row,value,tag='td') {
   const node = document.createElement(tag)
   node.textContent = value
@@ -130,6 +131,7 @@ $('add').onclick = () => {
 function replaceOK() { return !dirty || confirm('Discard unsaved changes to this sheet?') }
 $('new').onclick = () => {
   if (!replaceOK()) return
+  ++importEpoch
   populate({version:1,name:'New order',target:0,rows:[blankRow('Color 1')]})
   $('feedback').textContent = 'New sheet. Set a target and fill in quantities.'
   $('name').select()
@@ -138,14 +140,18 @@ $('load').onclick = () => $('file').click()
 $('file').onchange = async e => {
   const file = e.target.files[0]
   if (!file) return
+  const epoch = ++importEpoch
   e.target.value = ''
   try {
     if (file.size > 65536) throw new Error('Choose a JSON file under 64 KB.')
-    const incoming = parseSheet(await file.text())
+    const text = await file.text()
+    if (epoch !== importEpoch) return
+    const incoming = parseSheet(text)
     if (!replaceOK()) return
     populate(incoming)
     $('feedback').textContent = 'Sheet loaded from this device.'
   } catch (error) {
+    if (epoch !== importEpoch) return
     $('feedback').textContent = 'Current sheet kept. '+(error instanceof SyntaxError ? 'Choose a valid SizeRun JSON file.' : error.message)
   }
 }
