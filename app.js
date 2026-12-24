@@ -30,14 +30,15 @@ function addRow(data) {
   color.maxLength = 32
   color.value = data.color
   cell(row,'','th').append(color)
-  for (const count of data.counts) {
+  for (const [j,count] of data.counts.entries()) {
     const field = document.createElement('input')
     field.type = 'number'
     field.min = 0
-    field.max = 9999
+    field.max = maxCount
     field.value = count || ''
     field.placeholder = '0'
     cell(row,'').append(field)
+    if (j === 0) field.onpaste = pasteRow
   }
   cell(row,'')
   const remove = document.createElement('button')
@@ -120,6 +121,20 @@ function onEdit() {
   dirty = true
   $('feedback').textContent = 'Unsaved changes. Save JSON to keep a local copy.'
   update()
+}
+function pasteRow(event) {
+  const text = event.clipboardData?.getData('text/plain')
+  if (typeof text !== 'string' || !text.includes('\t')) return
+  event.preventDefault()
+  let counts
+  try { counts = parsePastedRow(text) }
+  catch (error) {
+    $('error').textContent = error.message
+    return
+  }
+  const fields = [...event.currentTarget.closest('tr').querySelectorAll('input[type=number]')]
+  fields.forEach((field,i) => { field.value = counts[i] || '' })
+  onEdit()
 }
 for (const title of ['Color',...sizes,'Total','']) cell($('head'),title,'th')
 for (const key of ['name','target','rows']) $(key).oninput = onEdit
