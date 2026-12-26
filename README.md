@@ -1,12 +1,12 @@
 # SizeRun
 
-Turn a shirt, hoodie or uniform order into a printable cutting sheet. Enter quantities once and see totals per color and size, the production balance, and a size mix strip. Everything stays in the browser.
+Use SizeRun to prepare cutting sheets for shirt, hoodie and uniform orders. Enter quantities by size and color to see the totals, balance against your target and size mix strip. Print the sheet when it is ready. Order data stays on your device.
 
 ![A 150-piece order with 144 planned and 6 still needed](example.svg)
 
 **[Download the project](https://github.com/Santosh0607/size-run-planner/archive/refs/heads/main.zip)** · [Open issues](https://github.com/Santosh0607/size-run-planner/issues) · [Contribute](CONTRIBUTING.md)
 
-Extract the archive and open `index.html` in a modern browser. No package installation, server, sign-in or external data service is required.
+Extract the ZIP and open `index.html` in a modern browser. It's a local HTML, CSS and JavaScript app, with no package installation, server, account or external data service.
 
 ## Plan an order
 
@@ -29,13 +29,15 @@ Version 1 has seven quantities per row, in order from XS, S, M, L, XL, 2XL to 3X
 }
 ```
 
-Use 1–16 colors and 0–9,999 whole pieces per cell. The target can be up to 2,000,000. Files are limited to 64 KiB. Reloading resets the example. After editing, the browser may ask before you leave; this is not guaranteed in all browsers and does not save your data. Check that your JSON download completed. Saved files are plain text. Use fictional data in any public examples.
+Use 1–16 colors and 0–9,999 whole pieces per cell. The target can be up to 2,000,000. Files are limited to 64 KiB.
 
-## Contributions welcome
+Save a JSON copy and check that your download finished before closing or reloading the page. Reloading starts the example again. The browser may warn you before leaving after an edit, but that warning is not guaranteed and does not save your work. JSON files are plain text, so use fictional order data in public examples.
 
-We welcome improvements from people who plan orders, print production sheets or manage sizes on a phone. Use a made-up order and explain which totals or steps you expect.
+## Contributing
 
-[Browse open issues](https://github.com/Santosh0607/size-run-planner/issues?q=is%3Aissue+is%3Aopen) and [check open pull requests](https://github.com/Santosh0607/size-run-planner/pulls) before starting. If you found a new problem, [report it with steps to reproduce](https://github.com/Santosh0607/size-run-planner/issues/new).
+Feedback on planning orders, printing sheets and entering size quantities on a phone is welcome. If a number or workflow doesn't look right, use a fictional order and explain what you expected to see.
+
+Look through the [open issues](https://github.com/Santosh0607/size-run-planner/issues?q=is%3Aissue+is%3Aopen) and [pull requests](https://github.com/Santosh0607/size-run-planner/pulls) first. If nobody has reported the problem, [open an issue with steps to reproduce](https://github.com/Santosh0607/size-run-planner/issues/new).
 
 ## Development
 
