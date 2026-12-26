@@ -2,6 +2,7 @@
 
 const sizes = ['XS','S','M','L','XL','2XL','3XL']
 const maxRows = 16
+const maxCount = 9999
 function whole(n, limit) {
   return Number.isSafeInteger(n) && n >= 0 && n <= limit
 }
@@ -28,7 +29,7 @@ function summarize(sheet) {
     let total = 0
     for (let n=0; n<sizes.length; n++) {
       const count = row.counts[n]
-      if (!whole(count,9999)) throw new Error('Row '+(i+1)+', '+sizes[n]+' needs a whole number from 0 to 9,999.')
+      if (!whole(count,maxCount)) throw new Error('Row '+(i+1)+', '+sizes[n]+' needs a whole number from 0 to 9,999.')
       columns[n] += count
       total += count
     }
@@ -42,6 +43,21 @@ function share(count, total) {
   const tenths = total > 0 ? Math.round(count * 1000 / total) : 0
   return (tenths / 10).toFixed(1) + '%'
 }
+function parsePastedRow(text) {
+  if (typeof text !== 'string' || !text.includes('\t')) return null
+  const cells = text.replace(/[\r\n]+$/, '').split('\t')
+  if (cells.length !== sizes.length) {
+    throw new Error('Pasted row needs exactly seven tab-separated quantities (XS to 3XL).')
+  }
+  return cells.map((cell,n) => {
+    const value = cell.trim()
+    const count = /^\d+$/.test(value) ? Number(value) : NaN
+    if (!whole(count,maxCount)) {
+      throw new Error('Pasted '+sizes[n]+' must be a whole number from 0 to 9,999.')
+    }
+    return count
+  })
+}
 function parseSheet(text) {
   if (typeof text !== 'string' || text.length > 65536) throw new Error('Open a SizeRun JSON file under 64 KB.')
   const data = JSON.parse(text)
@@ -49,4 +65,4 @@ function parseSheet(text) {
   return {version:1, name:data.name, target:data.target,
     rows:data.rows.map(row=>({color:row.color, counts:row.counts.slice()}))}
 }
-if (typeof module !== 'undefined') module.exports = {summarize,parseSheet,share,sizes,maxRows}
+if (typeof module !== 'undefined') module.exports = {summarize,parseSheet,parsePastedRow,share,sizes,maxRows,maxCount}
