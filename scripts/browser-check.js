@@ -23,14 +23,17 @@ addEventListener('load', async () => {
   let savedFile, bytes
   URL.createObjectURL = blob => { bytes = blob.size; return 'blob:fixture' }
   HTMLAnchorElement.prototype.click = function() { savedFile = this.download }
+  const leaveBlocked = () => !window.dispatchEvent(new Event('beforeunload',{cancelable:true}))
   const fits = () => check(document.documentElement.scrollWidth <= window.innerWidth,
     'Document overflow at ' + window.innerWidth)
   try {
     fits()
     check(find('total').textContent === '144', 'Example quantity')
+    check(!leaveBlocked(), 'Clean example should not block leaving')
     const xs = find('rows').rows[0].querySelectorAll('input')[1]
     change(xs,'8')
     check(find('balance').textContent === 'On target', 'Exact size total')
+    check(leaveBlocked(), 'Edited quantities need a leave warning')
     click('add')
     const color = find('rows').rows[3].querySelector('input')
     change(color,'sand')
@@ -39,9 +42,15 @@ addEventListener('load', async () => {
     check(!find('save').disabled, 'Correct a color name')
     click('save')
     check(savedFile === 'size-run.json' && bytes > 150, 'JSON export')
+    check(leaveBlocked(), 'Requested download may still be cancelled')
     check(find('paper').textContent.includes('150'), 'Print view')
+    window.confirm = () => false
+    click('new')
+    check(find('total').textContent === '150' && leaveBlocked(),
+      'Cancelled discard keeps the sheet and the warning')
     window.confirm = () => true
     click('new')
+    check(!leaveBlocked(), 'Accepted New sheet clears the warning')
     check(find('total').textContent === '0', 'Blank order')
     check(find('legend').children[0].textContent.endsWith('0.0%'), 'Empty size share')
     const amounts = find('rows').rows[0].querySelectorAll('input[type=number]')
@@ -59,6 +68,7 @@ addEventListener('load', async () => {
     first.finish(raw('First order'))
     await older
     check(find('name').value === 'Second order', 'A slow older file replaced the newer order')
+    check(!leaveBlocked(), 'Accepted local file clears the warning')
     const second = deferred(), pending = input(()=>second.promise)
     click('new')
     second.finish(raw('Old order'))

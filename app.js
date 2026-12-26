@@ -9,6 +9,16 @@ const example = {version:1, name:'Club hoodies · winter run',target:150,rows:[
 ]}
 let dirty = false, sheet, summary
 let importEpoch = 0
+function warnBeforeUnload(event) {
+  event.preventDefault()
+  event.returnValue = true
+}
+function setDirty(changed) {
+  if (dirty === changed) return
+  dirty = changed
+  if (dirty) window.addEventListener('beforeunload',warnBeforeUnload)
+  else window.removeEventListener('beforeunload',warnBeforeUnload)
+}
 function cell(row,value,tag='td') {
   const node = document.createElement(tag)
   node.textContent = value
@@ -21,7 +31,7 @@ function populate(data, changed = false) {
   $('target').value = data.target
   $('rows').replaceChildren()
   data.rows.forEach(addRow)
-  dirty = changed
+  setDirty(changed)
   update()
 }
 function addRow(data) {
@@ -117,7 +127,7 @@ function update() {
   $('paper').append(table)
 }
 function onEdit() {
-  dirty = true
+  setDirty(true)
   $('feedback').textContent = 'Unsaved changes. Save JSON to keep a local copy.'
   update()
 }
