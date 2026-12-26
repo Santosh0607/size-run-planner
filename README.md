@@ -29,7 +29,7 @@ Version 1 has seven quantities per row, in order from XS, S, M, L, XL, 2XL to 3X
 }
 ```
 
-Use 1–16 colors and 0–9,999 whole pieces per cell. The target can be up to 2,000,000. Files are limited to 64 KiB. Reloading resets the example, so check that your download completed. Saved files are plain text. Use fictional data in any public examples.
+Use 1–16 colors and 0–9,999 whole pieces per cell. The target can be up to 2,000,000. Files are limited to 64 KiB. Reloading resets the example. After editing, the browser may ask before you leave; this is not guaranteed in all browsers and does not save your data. Check that your JSON download completed. Saved files are plain text. Use fictional data in any public examples.
 
 ## Contributions welcome
 
